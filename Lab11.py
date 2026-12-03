@@ -82,10 +82,11 @@ def assignment_stats(assignments, by_assign):
 
     assign_id = assignments[name]["id"]
     scores = by_assign[assign_id]
+    avg = sum(scores) / len(scores)
 
-    print(f"Min: {round(min(scores))}%")
-    print(f"Avg: {round(sum(scores) / len(scores))}%")
-    print(f"Max: {round(max(scores))}%")
+    print(f"Min: {int(min(scores) + 0.5)}%")
+    print(f"Avg: {int(avg + 0.5)}%")
+    print(f"Max: {int(max(scores) + 0.5)}%")
 
 
 def assignment_graph(assignments, by_assign):
